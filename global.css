@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Fallback Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 224 40% 6%;
+    --card: 0 0% 98%;
+    --card-foreground: 224 40% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 40% 6%;
+    --primary: 144 83% 55%; /* Chad Green */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 224 40% 6%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 224 40% 6%;
+    --destructive: 0 100% 63%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 144 83% 55%;
+  }
+
+  .dark {
+    /* ChadWallet App Store Images Dark Mode */
+    --background: 224 40% 6%; /* Deep dark blue/black #090D15 */
+    --foreground: 0 0% 100%; /* White text */
+    --card: 220 30% 10%; /* Slightly lighter for inputs/cards */
+    --card-foreground: 0 0% 100%;
+    --popover: 224 40% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 144 83% 55%; /* Bright Mint Green #2EEA7A */
+    --primary-foreground: 224 40% 6%; /* Dark text on primary button */
+    --secondary: 215 25% 15%; /* Muted background for secondary elements */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 215 25% 15%;
+    --muted-foreground: 215 16% 65%; /* Grey for secondary text */
+    --accent: 215 25% 15%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 100% 63%; /* Red for 'sold' or negative balances */
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 25% 15%; /* Subtle dark borders */
+    --input: 215 25% 15%;
+    --ring: 144 83% 55%;
+  }
+}
