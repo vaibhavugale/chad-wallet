@@ -10,10 +10,22 @@
     "test": "jest"
   },
   "dependencies": {
+    "@privy-io/expo": "^0.69.4",
+    "@privy-io/expo-native-extensions": "^0.0.11",
+    "@react-native/new-app-screen": "0.86.0",
+    "expo": "^56.0.12",
+    "expo-apple-authentication": "^56.0.4",
+    "expo-application": "^56.0.3",
+    "expo-crypto": "^56.0.4",
+    "expo-linking": "^56.0.14",
+    "expo-secure-store": "^56.0.4",
+    "expo-web-browser": "^56.0.5",
     "react": "19.2.3",
     "react-native": "0.86.0",
-    "@react-native/new-app-screen": "0.86.0",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-bootsplash": "^7.3.2",
+    "react-native-passkeys": "^0.4.1",
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-webview": "^14.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
