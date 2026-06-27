@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, FlatList, TextInput, TouchableOpacity, Image, ActivityIndicator, RefreshControl } from 'react-native';
+import { View, Text, TextInput, Pressable, Image, ActivityIndicator, RefreshControl } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { HelpCircle, Search, ScanLine, Activity, Users, TrendingUp, Sun, Moon } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
@@ -60,8 +61,8 @@ const TokenItem = React.memo(({ item }: { item: BirdeyeToken }) => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   
   return (
-    <TouchableOpacity 
-      className="flex-row items-center px-5 py-3.5"
+    <Pressable 
+      className="flex-row items-center px-5 py-3.5 active:opacity-70"
       onPress={() => navigation.navigate('TokenDetail', { address: item.address })}
     >
       {item.logoURI ? (
@@ -92,7 +93,7 @@ const TokenItem = React.memo(({ item }: { item: BirdeyeToken }) => {
           {icon} {formatChange(item.price24hChangePercent)}
         </Text>
       </View>
-    </TouchableOpacity>
+    </Pressable>
   );
 });
 
@@ -108,16 +109,16 @@ export function HomeScreen() {
     <SafeAreaView edges={['top']} className="flex-1 bg-background">
       {/* Search Header */}
       <View className="flex-row items-center px-4 py-2 mt-2">
-        <TouchableOpacity 
+        <Pressable 
           onPress={() => toggleColorScheme()}
-          className="w-11 h-11 rounded-full bg-secondary items-center justify-center mr-2"
+          className="w-11 h-11 rounded-full bg-secondary items-center justify-center mr-2 active:opacity-70"
         >
           {isDark ? <Sun color="#A0AAB4" size={20} /> : <Moon color="#A0AAB4" size={20} />}
-        </TouchableOpacity>
+        </Pressable>
 
-        <TouchableOpacity className="w-11 h-11 rounded-full bg-secondary items-center justify-center mr-3">
+        <Pressable className="w-11 h-11 rounded-full bg-secondary items-center justify-center mr-3 active:opacity-70">
           <HelpCircle color="#A0AAB4" size={20} />
-        </TouchableOpacity>
+        </Pressable>
         
         <View className="flex-1 flex-row items-center bg-secondary rounded-full px-4 h-11">
           <Search color="#A0AAB4" size={20} />
@@ -126,9 +127,9 @@ export function HomeScreen() {
             placeholder="Tokens, wallets, #tweets"
             placeholderTextColor="#A0AAB4"
           />
-          <TouchableOpacity>
+          <Pressable className="active:opacity-70">
             <ScanLine color="#A0AAB4" size={20} />
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </View>
 
@@ -139,10 +140,10 @@ export function HomeScreen() {
           const Icon = tab.icon;
           
           return (
-            <TouchableOpacity 
+            <Pressable 
               key={tab.id}
               onPress={() => setActiveTab(tab.id)}
-              className={`flex-row items-center ${isActive ? 'border-b-2 border-[#27ED80] pb-1' : ''}`}
+              className={`flex-row items-center ${isActive ? 'border-b-2 border-[#27ED80] pb-1' : ''} active:opacity-70`}
             >
               {Icon && <Icon color={isActive ? '#27ED80' : '#A0AAB4'} size={16} />}
               <Text 
@@ -150,7 +151,7 @@ export function HomeScreen() {
               >
                 {tab.label}
               </Text>
-            </TouchableOpacity>
+            </Pressable>
           );
         })}
       </View>
@@ -165,16 +166,20 @@ export function HomeScreen() {
         ) : isError ? (
           <View className="flex-1 justify-center items-center">
             <Text className="text-red-500 mb-2 font-bold">Failed to load tokens</Text>
-            <TouchableOpacity onPress={() => refetch()} className="bg-secondary px-6 py-3 rounded-lg mt-2">
+            <Pressable 
+              onPress={() => refetch()} 
+              className="bg-secondary px-6 py-3 rounded-lg mt-2 active:opacity-70"
+            >
               <Text className="text-foreground font-bold">Retry</Text>
-            </TouchableOpacity>
+            </Pressable>
           </View>
         ) : (
-          <FlatList 
+          <FlashList 
             data={tokens}
             keyExtractor={item => item.address}
             renderItem={({ item }) => <TokenItem item={item} />}
             contentContainerStyle={{ paddingBottom: 20 }}
+            estimatedItemSize={75}
             refreshControl={
               <RefreshControl
                 refreshing={isFetching && !isLoading}

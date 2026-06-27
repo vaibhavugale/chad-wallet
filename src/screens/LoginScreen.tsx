@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Image, ActivityIndicator, Alert, ScrollView } from 'react-native';
+import { View, Text, TextInput, Pressable, Image, ActivityIndicator, Alert, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../context/AuthContext';
 import { ChevronLeft, ChevronDown, Check, Link } from 'lucide-react-native';
@@ -57,9 +57,9 @@ export function LoginScreen() {
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
       {/* Header */}
       <View className="flex-row items-center px-4 py-3 relative z-10">
-        <TouchableOpacity className="absolute left-4 z-10">
+        <Pressable className="absolute left-4 z-10 active:opacity-70">
           <ChevronLeft color="black" size={28} />
-        </TouchableOpacity>
+        </Pressable>
         <Text className="flex-1 text-center text-lg font-bold text-black">Welcome!</Text>
       </View>
 
@@ -97,17 +97,16 @@ export function LoginScreen() {
                       autoCorrect={false}
                     />
                   </View>
-                  {touched.email && errors.email && (
+                  {touched.email && errors.email ? (
                     <Text className="text-red-500 text-sm mt-1 text-center">{errors.email}</Text>
-                  )}
+                  ) : null}
                 </View>
 
                 {/* Custom Dropdown */}
                 <View className="mb-6 relative z-50">
-                  <TouchableOpacity
-                    activeOpacity={0.7}
+                  <Pressable
                     onPress={() => setDropdownOpen(!dropdownOpen)}
-                    className="border border-gray-300 rounded-full h-[56px] flex-row items-center justify-between px-6 bg-white"
+                    className="border border-gray-300 rounded-full h-[56px] flex-row items-center justify-between px-6 bg-white active:opacity-70"
                   >
                     <View className="flex-row items-center space-x-2">
                       <View 
@@ -119,14 +118,14 @@ export function LoginScreen() {
                       </Text>
                     </View>
                     <ChevronDown color="#6b7280" size={20} />
-                  </TouchableOpacity>
+                  </Pressable>
 
-                  {dropdownOpen && (
+                  {dropdownOpen ? (
                     <View className="absolute top-[64px] left-0 right-0 bg-white border border-gray-200 rounded-2xl shadow-lg z-50 overflow-hidden">
                       {CHAINS.map((chain, index) => (
-                        <TouchableOpacity
+                        <Pressable
                           key={chain.id}
-                          className={`flex-row items-center justify-between px-6 py-4 ${index !== CHAINS.length - 1 ? 'border-b border-gray-100' : ''}`}
+                          className={`flex-row items-center justify-between px-6 py-4 ${index !== CHAINS.length - 1 ? 'border-b border-gray-100' : ''} active:bg-gray-50`}
                           onPress={() => {
                             setFieldValue('chainType', chain.id);
                             setDropdownOpen(false);
@@ -141,17 +140,17 @@ export function LoginScreen() {
                               {chain.name}
                             </Text>
                           </View>
-                          {values.chainType === chain.id && (
+                          {values.chainType === chain.id ? (
                             <Check color="#41B036" size={20} />
-                          )}
-                        </TouchableOpacity>
+                          ) : null}
+                        </Pressable>
                       ))}
                     </View>
-                  )}
+                  ) : null}
                 </View>
 
-                <TouchableOpacity 
-                  className="bg-[#41B036] h-[56px] rounded-full justify-center items-center mb-4 mt-2 z-10"
+                <Pressable 
+                  className={`bg-[#41B036] h-[56px] rounded-full justify-center items-center mb-4 mt-2 z-10 active:opacity-70 ${isLoading ? 'opacity-50' : ''}`}
                   onPress={() => handleSubmit()}
                   disabled={isLoading}
                 >
@@ -160,7 +159,7 @@ export function LoginScreen() {
                   ) : (
                     <Text className="text-white font-bold text-base">Create Privy Account</Text>
                   )}
-                </TouchableOpacity>
+                </Pressable>
               </View>
             )}
           </Formik>
@@ -168,9 +167,9 @@ export function LoginScreen() {
 
         {/* Footer */}
         <View className="px-6 pb-8">
-          <TouchableOpacity className="border border-gray-300 h-[56px] rounded-full justify-center items-center bg-white">
+          <Pressable className="border border-gray-300 h-[56px] rounded-full justify-center items-center bg-white active:bg-gray-50">
             <Text className="text-black font-bold text-base">Sign in with Phantom</Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>

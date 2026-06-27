@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, Image, ActivityIndicator, Dimensions, ScrollView } from 'react-native';
+import { View, Text, Pressable, Image, ActivityIndicator, Dimensions, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowLeft, Star, Share, ChevronDown } from 'lucide-react-native';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
@@ -48,9 +48,9 @@ export function TokenDetailScreen() {
     return (
       <SafeAreaView className="flex-1 bg-background justify-center items-center">
         <Text className="text-red-500 font-bold mb-4">Failed to load token details</Text>
-        <TouchableOpacity onPress={() => navigation.goBack()} className="bg-secondary px-6 py-3 rounded-lg">
+        <Pressable onPress={() => navigation.goBack()} className="bg-secondary px-6 py-3 rounded-lg active:opacity-70">
           <Text className="text-foreground font-bold">Go Back</Text>
-        </TouchableOpacity>
+        </Pressable>
       </SafeAreaView>
     );
   }
@@ -83,9 +83,9 @@ export function TokenDetailScreen() {
     <SafeAreaView className="flex-1 bg-background">
       {/* Header */}
       <View className="flex-row items-center justify-between px-4 py-3">
-        <TouchableOpacity onPress={() => navigation.goBack()} className="p-2 -ml-2">
+        <Pressable onPress={() => navigation.goBack()} className="p-2 -ml-2 active:opacity-70">
           <ArrowLeft color="#FFFFFF" size={24} />
-        </TouchableOpacity>
+        </Pressable>
         
         <View className="flex-row items-center">
           {token.logoURI ? (
@@ -99,12 +99,12 @@ export function TokenDetailScreen() {
         </View>
 
         <View className="flex-row items-center">
-          <TouchableOpacity className="p-2">
+          <Pressable className="p-2 active:opacity-70">
             <Star color="#FFFFFF" size={22} />
-          </TouchableOpacity>
-          <TouchableOpacity className="p-2 -mr-2">
+          </Pressable>
+          <Pressable className="p-2 -mr-2 active:opacity-70">
             <Share color="#FFFFFF" size={22} />
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </View>
 
@@ -201,23 +201,23 @@ export function TokenDetailScreen() {
       {/* Sticky Bottom Actions */}
       <View className="absolute bottom-0 w-full bg-background px-4 pb-8 pt-4 border-t border-secondary/30">
         <View className="flex-row justify-between mb-4">
-          <TouchableOpacity className="flex-1 bg-secondary py-2.5 rounded-full mr-2 items-center">
+          <Pressable className="flex-1 bg-secondary py-2.5 rounded-full mr-2 items-center active:opacity-70">
             <Text className="text-foreground font-bold">20%</Text>
-          </TouchableOpacity>
-          <TouchableOpacity className="flex-1 bg-secondary py-2.5 rounded-full mx-2 items-center">
+          </Pressable>
+          <Pressable className="flex-1 bg-secondary py-2.5 rounded-full mx-2 items-center active:opacity-70">
             <Text className="text-foreground font-bold">50%</Text>
-          </TouchableOpacity>
-          <TouchableOpacity className="flex-1 bg-secondary py-2.5 rounded-full ml-2 items-center">
+          </Pressable>
+          <Pressable className="flex-1 bg-secondary py-2.5 rounded-full ml-2 items-center active:opacity-70">
             <Text className="text-foreground font-bold">All</Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
         <View className="flex-row">
-          <TouchableOpacity className="flex-1 bg-[#27ED80] py-4 rounded-full mr-2 items-center flex-row justify-center">
+          <Pressable className="flex-1 bg-[#27ED80] py-4 rounded-full mr-2 items-center flex-row justify-center active:opacity-70">
             <Text className="text-black font-bold text-lg">Buy</Text>
-          </TouchableOpacity>
-          <TouchableOpacity className="flex-1 bg-[#EF4444] py-4 rounded-full ml-2 items-center flex-row justify-center">
+          </Pressable>
+          <Pressable className="flex-1 bg-[#EF4444] py-4 rounded-full ml-2 items-center flex-row justify-center active:opacity-70">
             <Text className="text-white font-bold text-lg"><ChevronDown color="#FFFFFF" size={20} className="mr-1"/> Sell</Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </View>
     </SafeAreaView>
