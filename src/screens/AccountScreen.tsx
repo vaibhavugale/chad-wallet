@@ -35,7 +35,7 @@ export function AccountScreen() {
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
-    const promises = [refetchPrivy()];
+    const promises: any[] = [refetchPrivy()];
     if (walletAddress) {
       promises.push(refetchNetWorth(), refetchTx(), refetchHistorical());
     }
