@@ -11,7 +11,7 @@
     --card-foreground: 224 40% 6%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 40% 6%;
-    --primary: 144 83% 55%; /* Chad Green */
+    --primary: 147 84% 54%; /* Chad Green (#27ED80) */
     --primary-foreground: 0 0% 0%;
     --secondary: 240 5% 96%;
     --secondary-foreground: 224 40% 6%;
@@ -23,10 +23,11 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 6% 90%;
     --input: 240 6% 90%;
-    --ring: 144 83% 55%;
+    --ring: 147 84% 54%;
   }
 
-  .dark {
+  @media (prefers-color-scheme: dark) {
+    :root {
     /* ChadWallet App Store Images Dark Mode */
     --background: 224 40% 6%; /* Deep dark blue/black #090D15 */
     --foreground: 0 0% 100%; /* White text */
@@ -34,7 +35,7 @@
     --card-foreground: 0 0% 100%;
     --popover: 224 40% 6%;
     --popover-foreground: 0 0% 100%;
-    --primary: 144 83% 55%; /* Bright Mint Green #2EEA7A */
+    --primary: 147 84% 54%; /* Bright Mint Green #27ED80 */
     --primary-foreground: 224 40% 6%; /* Dark text on primary button */
     --secondary: 215 25% 15%; /* Muted background for secondary elements */
     --secondary-foreground: 0 0% 100%;
@@ -46,6 +47,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 215 25% 15%; /* Subtle dark borders */
     --input: 215 25% 15%;
-    --ring: 144 83% 55%;
+    --ring: 147 84% 54%;
+    }
   }
 }
